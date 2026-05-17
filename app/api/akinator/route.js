@@ -1,6 +1,5 @@
 import { NextResponse } from 'next/server';
 import { runEngine } from '@/lib/engine';
-import { getNextQuestionAI, getGuessReactionAI } from '@/lib/ai';
 import { loadMemory } from '@/lib/services/memoryService';
 
 export const dynamic = 'force-dynamic';
@@ -9,56 +8,66 @@ export async function POST(request) {
   try {
     const gameState = await request.json();
 
-    // Basic Validation
     if (!gameState || !Array.isArray(gameState.history)) {
       return NextResponse.json({ error: 'Invalid game state received' }, { status: 400 });
     }
 
-    // 1. Load Learning Memory
+    const excludeIds = gameState.excludedIds || [];
     const memory = loadMemory();
+    
+    // 1. Run Pure Deterministic Engine using accurate CSV Data
+    const engineResult = runEngine(gameState, memory, excludeIds);
 
-    // 2. Run the deterministic reasoning engine
-    const engineResult = runEngine(gameState, memory, gameState.excludedIds || []);
-
-    // 3. AI Enrichment (Conversational Layer)
-    let displayText = engineResult.text;
-    let reactionText = null;
-    let finalAction = engineResult.action;
-
+    // 2. Formatting the Response
+    let finalAction = 'guess';
     if (engineResult.action === 'question_candidates') {
-      const historyText = gameState.history
-        .map(h => `Q: ${h.question} (Ans: ${h.answer})`)
-        .join('\n');
-
-      // AI Orchestrator picks and rephrases the best question
-      const aiData = await getNextQuestionAI(engineResult.candidates, historyText);
-      
-      displayText = aiData.text;
-      reactionText = aiData.reaction;
-      engineResult.questionId = aiData.questionId;
-      finalAction = 'question'; // Match frontend expected key
-    } 
-    else if (engineResult.action === 'guess') {
-      // AI Orchestrator generates a dramatic build-up
-      reactionText = await getGuessReactionAI(engineResult.text);
+      finalAction = 'question';
+    } else if (engineResult.action === 'low_confidence_prompt') {
+      finalAction = 'low_confidence_prompt';
     }
 
-    // 4. Consistent Response Format
+    let questionText = engineResult.text;
+    let questionId = engineResult.questionId;
+    let questionMeta = null;
+    let reactionText = "Let's keep going.";
+    let reasoningText = null;
+
+    if (finalAction === 'question' || finalAction === 'low_confidence_prompt') {
+       const topQ = engineResult.candidates && engineResult.candidates.length > 0 ? engineResult.candidates[0] : null;
+       if (topQ) {
+         questionText = topQ.ph;
+         questionId = topQ.id;
+         questionMeta = { category: topQ.cat, tier: topQ.tier };
+       }
+       if (finalAction === 'low_confidence_prompt') {
+         reactionText = "Holographic calibration complete. Confidence is below 80%.";
+       } else {
+         const reactions = ["Interesting...", "Hmm...", "Got it.", "I see...", "Let me think..."];
+         reactionText = reactions[gameState.history.length % reactions.length];
+       }
+       reasoningText = engineResult.reasoning || (engineResult.player ? `Potential candidate: ${engineResult.player.name}` : null);
+    } else {
+      reactionText = "I've analyzed the stats. I think I have it!";
+      reasoningText = engineResult.reasoning || `Based on the deep IPL dataset (${engineResult.player?.runs} runs, ${engineResult.player?.wickets} wickets), this matches ${engineResult.text}.`;
+    }
+
     return NextResponse.json({
       action: finalAction,
-      question: displayText,
-      questionId: engineResult.questionId || null,
+      question: questionText || "Is your player active in the IPL?",
+      questionId: questionId || "fb_" + Date.now(),
       confidence: engineResult.confidence,
       remaining_candidates: engineResult.candidatesLeft,
       topCandidates: engineResult.topCandidates || [],
       reaction: reactionText,
-      playerData: engineResult.player || null
+      playerData: engineResult.player || null,
+      reasoning: reasoningText,
+      questionMeta
     });
 
   } catch (error) {
     console.error('CRITICAL API ERROR:', error);
     return NextResponse.json(
-      { error: 'AI Brain overload! Please try again.' },
+      { error: 'Engine overload! Please try again.' },
       { status: 500 }
     );
   }

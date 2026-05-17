@@ -8,6 +8,24 @@
     "abhishek_sharma": {
       "correct_guesses": 1,
       "total_games": 1
+    },
+    "so_hetmyer": {
+      "correct_guesses": 1
+    },
+    "v_kohli": {
+      "correct_guesses": 1
+    },
+    "rg_sharma": {
+      "correct_guesses": 1
+    },
+    "h_klaasen": {
+      "correct_guesses": 1
+    },
+    "arshdeep_singh": {
+      "correct_guesses": 1
+    },
+    "ab_de_villiers": {
+      "correct_guesses": 1
     }
   },
   "question_stats": {
@@ -80,6 +98,86 @@
       "success_contribution": 1
     },
     "titles": {
+      "usage_count": 1,
+      "success_contribution": 1
+    },
+    "gen_is_this_player_primarily_a_batsman": {
+      "usage_count": 6,
+      "success_contribution": 6
+    },
+    "gen_is_this_player_a_middleorder_batsman": {
+      "usage_count": 6,
+      "success_contribution": 6
+    },
+    "gen_is_this_player_an_indian_player": {
+      "usage_count": 6,
+      "success_contribution": 6
+    },
+    "gen_did_this_player_play_in_the_2016_ipl_season": {
+      "usage_count": 5,
+      "success_contribution": 5
+    },
+    "gen_has_the_player_played_fewer_than_50_ipl_matches": {
+      "usage_count": 4,
+      "success_contribution": 4
+    },
+    "gen_has_the_player_ever_won_an_ipl_title": {
+      "usage_count": 4,
+      "success_contribution": 4
+    },
+    "gen_has_this_player_ever_played_for_royal_challengers_": {
+      "usage_count": 4,
+      "success_contribution": 4
+    },
+    "gen_did_this_player_play_in_the_2009_ipl_season": {
+      "usage_count": 3,
+      "success_contribution": 3
+    },
+    "gen_has_this_player_taken_50_catches_in_ipl": {
+      "usage_count": 3,
+      "success_contribution": 3
+    },
+    "gen_has_this_player_taken_more_than_5_ipl_wickets": {
+      "usage_count": 4,
+      "success_contribution": 4
+    },
+    "gen_has_this_player_bowled_in_ipl_has_bowling_data": {
+      "usage_count": 3,
+      "success_contribution": 3
+    },
+    "gen_has_this_player_won_15_player_of_the_match_awards_": {
+      "usage_count": 2,
+      "success_contribution": 2
+    },
+    "gen_has_this_player_ever_played_for_deccan_chargers": {
+      "usage_count": 1,
+      "success_contribution": 1
+    },
+    "gen_has_this_player_ever_played_for_delhi_capitals": {
+      "usage_count": 2,
+      "success_contribution": 2
+    },
+    "gen_is_this_player_a_wicketkeeper": {
+      "usage_count": 1,
+      "success_contribution": 1
+    },
+    "gen_does_this_player_have_a_bowling_economy_above_9": {
+      "usage_count": 2,
+      "success_contribution": 2
+    },
+    "gen_did_this_player_play_in_the_2019_ipl_season": {
+      "usage_count": 2,
+      "success_contribution": 2
+    },
+    "gen_has_the_player_taken_more_than_100_ipl_wickets": {
+      "usage_count": 1,
+      "success_contribution": 1
+    },
+    "gen_has_this_player_ever_played_for_punjab_kings": {
+      "usage_count": 1,
+      "success_contribution": 1
+    },
+    "gen_has_this_player_played_for_3_or_more_ipl_teams": {
       "usage_count": 1,
       "success_contribution": 1
     }
@@ -156,5 +254,133 @@
   ],
   "pending_players": [
     "Travis head"
-  ]
+  ],
+  "analytics": {
+    "total_games": 6,
+    "correct_guesses": 6,
+    "total_questions_asked": 61,
+    "sessions": [
+      {
+        "timestamp": "2026-05-17T08:56:45.477Z",
+        "isCorrect": true,
+        "guessedId": "so_hetmyer",
+        "actualName": null,
+        "questionsUsed": 9,
+        "confidence": 89,
+        "questionIds": [
+          "gen_is_this_player_primarily_a_batsman",
+          "gen_is_this_player_a_middleorder_batsman",
+          "gen_is_this_player_an_indian_player",
+          "gen_did_this_player_play_in_the_2016_ipl_season",
+          "gen_has_the_player_played_fewer_than_50_ipl_matches",
+          "gen_has_the_player_ever_won_an_ipl_title",
+          "gen_has_this_player_ever_played_for_royal_challengers_",
+          "gen_did_this_player_play_in_the_2009_ipl_season",
+          "gen_has_this_player_taken_50_catches_in_ipl"
+        ]
+      },
+      {
+        "timestamp": "2026-05-17T09:15:48.478Z",
+        "isCorrect": true,
+        "guessedId": "v_kohli",
+        "actualName": null,
+        "questionsUsed": 8,
+        "confidence": 92,
+        "questionIds": [
+          "gen_is_this_player_primarily_a_batsman",
+          "gen_is_this_player_a_middleorder_batsman",
+          "gen_is_this_player_an_indian_player",
+          "gen_did_this_player_play_in_the_2016_ipl_season",
+          "gen_has_this_player_taken_more_than_5_ipl_wickets",
+          "gen_has_this_player_ever_played_for_royal_challengers_",
+          "gen_has_this_player_bowled_in_ipl_has_bowling_data",
+          "gen_has_this_player_won_15_player_of_the_match_awards_"
+        ]
+      },
+      {
+        "timestamp": "2026-05-17T09:32:55.067Z",
+        "isCorrect": true,
+        "guessedId": "rg_sharma",
+        "actualName": null,
+        "questionsUsed": 8,
+        "confidence": 98,
+        "questionIds": [
+          "gen_is_this_player_primarily_a_batsman",
+          "gen_is_this_player_a_middleorder_batsman",
+          "gen_is_this_player_an_indian_player",
+          "gen_has_this_player_taken_50_catches_in_ipl",
+          "gen_has_this_player_taken_more_than_5_ipl_wickets",
+          "gen_did_this_player_play_in_the_2009_ipl_season",
+          "gen_has_this_player_won_15_player_of_the_match_awards_",
+          "gen_has_this_player_ever_played_for_deccan_chargers"
+        ]
+      },
+      {
+        "timestamp": "2026-05-17T10:22:38.510Z",
+        "isCorrect": true,
+        "guessedId": "h_klaasen",
+        "actualName": null,
+        "questionsUsed": 12,
+        "confidence": 95,
+        "questionIds": [
+          "gen_is_this_player_an_indian_player",
+          "gen_is_this_player_a_middleorder_batsman",
+          "gen_is_this_player_primarily_a_batsman",
+          "gen_did_this_player_play_in_the_2016_ipl_season",
+          "gen_has_the_player_ever_won_an_ipl_title",
+          "gen_has_this_player_ever_played_for_royal_challengers_",
+          "gen_did_this_player_play_in_the_2009_ipl_season",
+          "gen_has_the_player_played_fewer_than_50_ipl_matches",
+          "gen_has_this_player_bowled_in_ipl_has_bowling_data",
+          "gen_has_this_player_ever_played_for_delhi_capitals",
+          "gen_is_this_player_a_wicketkeeper",
+          "gen_has_this_player_taken_50_catches_in_ipl"
+        ]
+      },
+      {
+        "timestamp": "2026-05-17T10:26:20.232Z",
+        "isCorrect": true,
+        "guessedId": "arshdeep_singh",
+        "actualName": null,
+        "questionsUsed": 12,
+        "confidence": 96,
+        "questionIds": [
+          "gen_is_this_player_an_indian_player",
+          "gen_is_this_player_primarily_a_batsman",
+          "gen_is_this_player_a_middleorder_batsman",
+          "gen_did_this_player_play_in_the_2016_ipl_season",
+          "gen_has_the_player_ever_won_an_ipl_title",
+          "gen_does_this_player_have_a_bowling_economy_above_9",
+          "gen_has_this_player_taken_more_than_5_ipl_wickets",
+          "gen_did_this_player_play_in_the_2019_ipl_season",
+          "gen_has_this_player_ever_played_for_delhi_capitals",
+          "gen_has_the_player_played_fewer_than_50_ipl_matches",
+          "gen_has_the_player_taken_more_than_100_ipl_wickets",
+          "gen_has_this_player_ever_played_for_punjab_kings"
+        ]
+      },
+      {
+        "timestamp": "2026-05-17T10:53:28.700Z",
+        "isCorrect": true,
+        "guessedId": "ab_de_villiers",
+        "actualName": null,
+        "questionsUsed": 12,
+        "confidence": 91,
+        "questionIds": [
+          "gen_is_this_player_a_middleorder_batsman",
+          "gen_is_this_player_primarily_a_batsman",
+          "gen_is_this_player_an_indian_player",
+          "gen_does_this_player_have_a_bowling_economy_above_9",
+          "gen_did_this_player_play_in_the_2016_ipl_season",
+          "gen_has_this_player_ever_played_for_royal_challengers_",
+          "gen_has_the_player_ever_won_an_ipl_title",
+          "gen_has_the_player_played_fewer_than_50_ipl_matches",
+          "gen_has_this_player_taken_more_than_5_ipl_wickets",
+          "gen_has_this_player_played_for_3_or_more_ipl_teams",
+          "gen_did_this_player_play_in_the_2019_ipl_season",
+          "gen_has_this_player_bowled_in_ipl_has_bowling_data"
+        ]
+      }
+    ]
+  }
 }
